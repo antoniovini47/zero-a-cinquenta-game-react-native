@@ -9,6 +9,7 @@ import { guess, hide, isOpen, isOver, LAST_NUMBER, newGame, remaining, type Game
 import { feedbackLost, feedbackStart, feedbackTap } from '../src/feedback';
 import { fonts, palette, radius } from '../src/theme';
 import { Sheet, SheetButton } from '../src/ui/Sheet';
+import { GamePromo } from '../src/ui/GamePromo';
 import { NumberCell } from '../src/ui/NumberCell';
 import { PREMIUM, PREMIUM_STORE_URL } from '../src/variant';
 
@@ -134,6 +135,7 @@ export default function Play() {
         </Text>
         <SheetButton label="Jogar de novo" onPress={() => playAgain(game.mode)} />
         <SheetButton label={`Trocar para ${MODE_LABEL[otherMode]}`} kind="ghost" onPress={() => playAgain(otherMode)} />
+        {!PREMIUM && <GamePromo />}
       </Sheet>
 
       <Sheet visible={confirmMode !== null} onClose={() => setConfirmMode(null)}>
