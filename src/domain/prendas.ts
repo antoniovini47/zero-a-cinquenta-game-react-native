@@ -1,0 +1,56 @@
+export const PRENDAS = [
+  'Imite um animal até alguém adivinhar qual é.',
+  'Fale com sotaque de outro estado até a próxima rodada.',
+  'Cante o refrão de uma música que todo mundo conhece.',
+  'Faça 10 polichinelos.',
+  'Conte uma piada. Se ninguém rir, conte outra.',
+  'Imite alguém da roda e deixe a turma adivinhar quem é.',
+  'Fique sem mostrar os dentes até a próxima rodada.',
+  'Faça a sua melhor pose de estátua por 20 segundos.',
+  'Diga 5 frutas em 10 segundos.',
+  'Faça uma declaração de amor para a pessoa da sua direita, em tom de novela.',
+  'Narre a próxima rodada como um locutor de futebol.',
+  'Dance por 15 segundos sem música.',
+  'Fale só rimando até a próxima rodada.',
+  'Conte uma história vergonhosa (mas leve) que aconteceu com você.',
+  'Faça um elogio sincero para cada pessoa da roda.',
+  'Imite um personagem de desenho animado.',
+  'Equilibre um objeto na cabeça por 15 segundos.',
+  'Diga o alfabeto de trás pra frente, de Z até M.',
+  'Fale como um robô até a próxima rodada.',
+  'Deixe a pessoa da esquerda escolher seu apelido até o fim do jogo.',
+  'Faça uma careta e segure por 10 segundos sem rir.',
+  'Desfile como modelo de passarela de um lado ao outro.',
+  'Imite o som de 3 instrumentos musicais.',
+  'Diga um trava-língua 3 vezes sem errar.',
+  'Fale sem usar a letra A até a próxima rodada.',
+  'Faça uma propaganda de um objeto que está perto de você.',
+  'Cante parabéns para a pessoa da sua frente, mesmo sem ser aniversário dela.',
+  'Imite um professor dando bronca na turma.',
+  'Faça 5 agachamentos falando o nome de cada pessoa da roda.',
+  'Responda tudo com "com certeza" até a próxima rodada.',
+  'Faça a voz do seu personagem favorito e conte o que comeu hoje.',
+  'Fique num pé só até a próxima rodada começar.',
+  'Escolha alguém para fazer uma pergunta que você tem que responder.',
+  'Fique de olhos fechados até a próxima rodada começar.',
+  'Fale uma palavra bonita para cada letra do seu nome.',
+  'Imite um bebê pedindo comida.',
+  'Conte até 20 pulando os múltiplos de 3. Errou, começa de novo.',
+  'Faça um rap de 4 versos sobre a pessoa da sua esquerda.',
+  'Ande como pinguim até a cozinha e volte.',
+  'Diga 3 qualidades suas sem rir.',
+  'Faça a dança da galinha por 10 segundos.',
+  'Use um sotaque de outro país na próxima vez que falar.',
+  'Deixe a roda escolher uma pose para a sua próxima foto.',
+  'Imite um apresentador de jornal dando a notícia da sua derrota.',
+  'Segure uma risada enquanto todo mundo tenta te fazer rir por 15 segundos.',
+  'Fale o nome de 5 países que começam com a mesma letra.',
+] as const;
+
+export type Prenda = (typeof PRENDAS)[number];
+
+export function drawPrenda(random: () => number, previous: Prenda | null): Prenda {
+  const index = Math.min(PRENDAS.length - 1, Math.floor(random() * PRENDAS.length));
+  const picked = PRENDAS[index];
+  return picked === previous ? PRENDAS[(index + 1) % PRENDAS.length] : picked;
+}
