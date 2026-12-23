@@ -11,6 +11,8 @@ import { fonts, palette, radius } from '../src/theme';
 import { Sheet, SheetButton } from '../src/ui/Sheet';
 import { GamePromo } from '../src/ui/GamePromo';
 import { NumberCell } from '../src/ui/NumberCell';
+import { PrendaDraw } from '../src/ui/PrendaDraw';
+import type { Prenda } from '../src/domain/prendas';
 import { PREMIUM, PREMIUM_STORE_URL } from '../src/variant';
 
 const COLUMNS = 5;
@@ -30,6 +32,8 @@ export default function Play() {
   const [game, setGame] = useState<Game>(() => newGame('draw'));
   const [confirmMode, setConfirmMode] = useState<Mode | null>(null);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [prenda, setPrenda] = useState<Prenda | null>(null);
+  const [lastPrenda, setLastPrenda] = useState<Prenda | null>(null);
   const startedAt = useRef(0);
 
   useEffect(() => {
@@ -39,6 +43,7 @@ export default function Play() {
 
   function start(mode: Mode) {
     setConfirmMode(null);
+    setPrenda(null);
     setGame(newGame(mode));
     startedAt.current = Date.now();
     feedbackStart();
@@ -133,6 +138,14 @@ export default function Play() {
             : `Quem tocou no ${game.secret} paga a prenda. Foram ${game.guesses} ${game.guesses === 1 ? 'palpite' : 'palpites'}.`}
           {game.mode === 'pick' ? ' Agora quem perdeu esconde o próximo.' : ''}
         </Text>
+        <PrendaDraw
+          prenda={prenda}
+          previous={lastPrenda}
+          onDraw={(drawn) => {
+            setLastPrenda(drawn);
+            setPrenda(drawn);
+          }}
+        />
         <SheetButton label="Jogar de novo" onPress={() => playAgain(game.mode)} />
         <SheetButton label={`Trocar para ${MODE_LABEL[otherMode]}`} kind="ghost" onPress={() => playAgain(otherMode)} />
         {!PREMIUM && <GamePromo />}
