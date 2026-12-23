@@ -30,7 +30,7 @@ export const PRENDAS = [
   'Faça 5 agachamentos falando o nome de cada pessoa da roda.',
   'Responda tudo com "com certeza" até a próxima rodada.',
   'Faça a voz do seu personagem favorito e conte o que comeu hoje.',
-  'Plante bananeira ou, se não conseguir, tente por 3 vezes.',
+  'Fique num pé só até a próxima rodada começar.',
   'Escolha alguém para fazer uma pergunta que você tem que responder.',
   'Fique de olhos fechados até a próxima rodada começar.',
   'Fale uma palavra bonita para cada letra do seu nome.',
