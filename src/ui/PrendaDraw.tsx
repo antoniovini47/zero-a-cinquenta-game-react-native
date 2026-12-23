@@ -34,9 +34,10 @@ export function PrendaDraw({ prenda, onDraw, previous }: Props) {
       return;
     }
     setWaiting(true);
-    showRewarded((watched) => {
+    showRewarded((result) => {
       setWaiting(false);
-      if (watched) reveal('video');
+      if (result === 'earned') reveal('video');
+      else if (result === 'unavailable') reveal('no_video');
     });
   }
 

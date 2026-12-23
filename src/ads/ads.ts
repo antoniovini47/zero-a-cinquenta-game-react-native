@@ -33,9 +33,11 @@ export function maybeShowInterstitial(): void {
   interstitial.show();
 }
 
-export function showRewarded(onDone: (watched: boolean) => void): void {
+export type RewardedResult = 'earned' | 'skipped' | 'unavailable';
+
+export function showRewarded(onDone: (result: RewardedResult) => void): void {
   if (!rewarded.loaded) {
-    onDone(false);
+    onDone('unavailable');
     return;
   }
   let earned = false;
@@ -46,11 +48,11 @@ export function showRewarded(onDone: (watched: boolean) => void): void {
     offEarned();
     offClosed();
     lastInterstitialAt = Date.now();
-    onDone(earned);
+    onDone(earned ? 'earned' : 'skipped');
   });
   rewarded.show().catch(() => {
     offEarned();
     offClosed();
-    onDone(false);
+    onDone('unavailable');
   });
 }
